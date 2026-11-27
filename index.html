@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Sharma — Creative Technologist & Product Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #111520;
+      --surface-hover: #171d2c;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f6fc;
+      --muted: #98a2b3;
+      --accent: #7c5cff;
+      --accent-2: #00d2ff;
+      --glow: rgba(124, 92, 255, 0.35);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Background Glow */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(124, 92, 255, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(0, 210, 255, 0.12), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(124, 92, 255, 0.1), transparent 45%);
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 11, 16, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 14px var(--accent-2);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0.82rem 1.45rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #5b3df5);
+      color: #fff;
+      box-shadow: 0 8px 24px var(--glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(124, 92, 255, 0.5);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5.5rem 0 4rem;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(124, 92, 255, 0.14);
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      color: #cbbfff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.35rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 10%, #a58bff 55%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 58ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Spotlight Card */
+    .spotlight-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2rem;
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        340px circle at var(--x, 50%) var(--y, 50%),
+        rgba(124, 92, 255, 0.22),
+        transparent 70%
+      );
+      pointer-events: none;
+    }
+
+    .avatar-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #090b10;
+      margin-bottom: 1.25rem;
+    }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #d0d7e2;
+    }
+
+    /* Sections */
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-tag {
+      color: var(--accent-2);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    /* Filter Tabs */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: rgba(124, 92, 255, 0.18);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(124, 92, 255, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .project-thumb {
+      height: 175px;
+      padding: 1.25rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      position: relative;
+      background-size: cover;
+    }
+
+    .thumb-1 { background: linear-gradient(135deg, #2b1d6e, #0f294a); }
+    .thumb-2 { background: linear-gradient(135deg, #103b3b, #1a1b4b); }
+    .thumb-3 { background: linear-gradient(135deg, #4a1c40, #191d3a); }
+
+    .project-category {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(9, 11, 16, 0.65);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .project-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-body h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .project-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: #a58bff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .link-btn:hover {
+      color: var(--accent-2);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .skill-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-box p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Contact */
+    .contact-card {
+      background: linear-gradient(145deg, rgba(124, 92, 255, 0.14), rgba(17, 21, 32, 0.95));
+      border: 1px solid rgba(124, 92, 255, 0.3);
+      border-radius: 24px;
+      padding: clamp(1.75rem, 4vw, 3rem);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 2.5rem;
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: rgba(9, 11, 16, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-status {
+      font-size: 0.9rem;
+      color: #4ade80;
+      min-height: 1.2rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 10, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 1.25rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      width: min(560px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .modal h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .modal p {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero, .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 1.25rem 4%;
+        gap: 1rem;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav .btn-primary {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>Aarav.dev</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#skills">Capabilities</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="btn btn-primary">Let’s Talk</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div>
+        <div class="badge">
+          <span class="pulse-dot"></span>
+          Available for select Q4/Q1 projects
+        </div>
+        <h1>
+          Crafting <span class="gradient-text">fast, tactile</span> digital products &amp; interfaces.
+        </h1>
+        <p>
+          I’m Aarav Sharma, a frontend engineer and product designer focused on crisp interactions,
+          accessible design systems, and high-conversion web experiences.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore Selected Work</a>
+          <a href="#contact" class="btn btn-ghost">Book a Call</a>
+        </div>
+        <div class="stats">
+          <div>
+            <div class="stat-num">6+ yrs</div>
+            <div class="stat-label">Shipping Web Apps</div>
+          </div>
+          <div>
+            <div class="stat-num">34</div>
+            <div class="stat-label">Launched Products</div>
+          </div>
+          <div>
+            <div class="stat-num">99</div>
+            <div class="stat-label">Avg. Lighthouse Score</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="spotlight-card" id="spotlightCard">
+        <div class="avatar-ring">AS</div>
+        <h3>Aarav Sharma</h3>
+        <p style="color: var(--muted); font-size: 0.92rem; margin-top: 0.25rem;">
+          Bengaluru, India • UI Architecture &amp; Frontend
+        </p>
+        <p style="color: #cfd6e3; font-size: 0.95rem; margin-top: 1rem;">
+          Turning complex workflows into clean, intuitive interfaces that feel effortless on both desktop and mobile.
+        </p>
+        <div class="stack-pills">
+          <span class="pill">TypeScript</span>
+          <span class="pill">React / Next.js</span>
+          <span class="pill">Design Systems</span>
+          <span class="pill">Motion UI</span>
+          <span class="pill">Web Performance</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="container reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Selected Work</div>
+          <h2>Interactive Case Studies</h2>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web Apps</button>
+          <button class="filter-btn" data-filter="design">Design Systems</button>
+          <button class="filter-btn" data-filter="fintech">Fintech</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <article class="project-card" data-category="fintech">
+          <div class="project-thumb thumb-1">
+            <span class="project-category">Fintech</span>
+          </div>
+          <div class="project-body">
+            <h3>PulseLedger</h3>
+            <p>Real-time treasury and cashflow workspace with instant multi-currency forecasting and keyboard-first navigation.</p>
+            <div class="project-foot">
+              <span class="pill">+42% faster task completion</span>
+              <button class="link-btn" data-project="PulseLedger" data-summary="Built a modular dashboard and data-grid engine handling 100k+ rows smoothly with virtualized tables and clear anomaly alerts.">
+                Case Study →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="design">
+          <div class="project-thumb thumb-2">
+            <span class="project-category">Design Systems</span>
+          </div>
+          <div class="project-body">
+            <h3>Kite UI Kit</h3>
+            <p>Multi-brand token architecture and accessible component library powering 8 internal and customer-facing apps.</p>
+            <div class="project-foot">
+              <span class="pill">WCAG AA Compliant</span>
+              <button class="link-btn" data-project="Kite UI Kit" data-summary="Unified fragmented UI patterns into 45+ documented primitives with automated contrast checks and dark/light theme tokens.">
+                Case Study →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <div class="project-thumb thumb-3">
+            <span class="project-category">Web Apps</span>
+          </div>
+          <div class="project-body">
+            <h3>Verve Studio</h3>
+            <p>Browser-based visual motion playground with live timeline scrubbing, spring physics presets, and clean code export.</p>
+            <div class="project-foot">
+              <span class="pill">60fps Canvas &amp; DOM</span>
+              <button class="link-btn" data-project="Verve Studio" data-summary="Engineered an interactive animation timeline allowing designers and developers to fine-tune cubic-bezier and spring curves visually.">
+                Case Study →
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section id="skills" class="container reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Capabilities</div>
+          <h2>How I Help Teams Ship</h2>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Product &amp; UI Design</h3>
+          <p>Wireframes to high-craft interactive prototypes with clear visual hierarchy and micro-interactions.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Frontend Engineering</h3>
+          <p>Resilient, well-typed interfaces with clean state management, smooth transitions, and mobile polish.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Design Systems</h3>
+          <p>Reusable components, design tokens, and practical guidelines that keep growing teams aligned.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Performance Tuning</h3>
+          <p>Eliminating layout shifts, heavy bundles, and sluggish interactions for snappy real-world speed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container reveal">
+      <div class="contact-card">
+        <div>
+          <div class="section-tag">Get in Touch</div>
+          <h2>Have an idea worth building?</h2>
+          <p style="color: var(--muted); margin-top: 0.75rem;">
+            Tell me about your product, timeline, or design challenge. I typically reply within one business day.
+          </p>
+        </div>
+
+        <form id="contactForm">
+          <input type="text" id="nameInput" placeholder="Your name" required />
+          <input type="email" id="emailInput" placeholder="you@example.com" required />
+          <textarea id="messageInput" rows="4" placeholder="What are we building together?" required></textarea>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <div class="form-status" id="formStatus" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Aarav Sharma. Built with HTML, CSS &amp; vanilla JavaScript.
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      <div class="section-tag">Project Overview</div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalSummary"></p>
+      <a href="#contact" class="btn btn-primary" id="modalCta">Discuss a Similar Project</a>
+    </div>
+  </div>
+
+  <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Spotlight pointer effect
+    const spotlightCard = document.getElementById('spotlightCard');
+    spotlightCard.addEventListener('mousemove', (e) => {
+      const rect = spotlightCard.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      spotlightCard.style.setProperty('--x', `${x}px`);
+      spotlightCard.style.setProperty('--y', `${y}px`);
+    });
+
+    // Project filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        projectCards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.style.display = match ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Modal logic
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSummary = document.getElementById('modalSummary');
+    const modalClose = document.getElementById('modalClose');
+    const modalCta = document.getElementById('modalCta');
+
+    document.querySelectorAll('[data-project]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modalTitle.textContent = btn.dataset.project;
+        modalSummary.textContent = btn.dataset.summary;
+        modalBackdrop.classList.add('open');
+      });
+    });
+
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modalCta.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Contact form feedback
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('nameInput').value.trim();
+      formStatus.textContent = `Thanks, ${name}! Your message is ready—connect your backend or Formspree endpoint to receive submissions live.`;
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html
